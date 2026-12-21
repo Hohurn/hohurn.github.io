@@ -6,6 +6,20 @@
     <title>Hohurn Jung | Personal Homepage</title>
 
     <style>
+        header {
+            display: flex;
+            align-items: center;    /* vertical alignment with the name */
+            gap: 24px;              /* space between photo and name */
+        }
+
+        .profile_photo {
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;     /* circle; use 8px for rounded square */
+            object-fit: cover;      /* crop without stretching */
+            object-position: 50% 30%;  /* which part of the image shows */
+        }
+        
         body {
             font-family: Arial, sans-serif;
             max-width: 850px;
@@ -14,56 +28,126 @@
             line-height: 1.7;
             color: #333;
         }
+        h1 { color: #222; margin-bottom: 0; }
+        a { color: #2878c8; text-decoration: none; }
+        section { margin-top: 40px; }
 
-        h1 {
-            color: #222;
+        /* Tabs: hidden radio buttons remember which tab is selected */
+        .tab-input { position: absolute; opacity: 0; }
+
+        .tabs {
+            display: flex;
+            gap: 24px;
+            margin-top: 32px;
+            border-bottom: 1px solid #ddd;
+        }
+        .tabs label {
+            padding: 8px 2px;
+            cursor: pointer;
+            border-bottom: 3px solid transparent;
         }
 
-        a {
+        .panel { display: none; }
+
+        #tab-about:checked ~ #about,
+        #tab-projects:checked ~ #projects { display: block; }
+
+        #tab-about:checked ~ .tabs label[for="tab-about"],
+        #tab-projects:checked ~ .tabs label[for="tab-projects"] {
             color: #2878c8;
-            text-decoration: none;
+            border-bottom-color: #2878c8;
+        }
+        #tab-about:focus-visible ~ .tabs label[for="tab-about"],
+        #tab-projects:focus-visible ~ .tabs label[for="tab-projects"] {
+            outline: 2px solid #2878c8;
         }
 
-        section {
-            margin-top: 40px;
+        /* Project rows: video on the left, text on the right */
+        .project {
+            display: grid;
+            grid-template-columns: 320px 1fr;
+            gap: 24px;
+            margin-top: 32px;
+            align-items: start;
+        }
+        .project video {
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            background: #eee;
+            border-radius: 6px;
+        }
+        .project h3 { margin: 0 0 8px; line-height: 1.4; }
+        .project p { margin: 0; }
+
+        /* Stack on phones */
+        @media (max-width: 650px) {
+            .project { grid-template-columns: 1fr; gap: 12px; }
         }
     </style>
 </head>
 
 <body>
 
-    <h1>Hohurn Jung</h1>
-    <p>Master's Student | KAIST</p>
+    <header>
+        <img class="profile_photo" src="images/profile.jpg" alt="Photo of Hohurn Jung">
+        <div>  
+            <h1>Hohurn Jung</h1>
+            <p>Master's Student | KAIST</p>
+        </div>
+    </header>
 
-    <p>
-        I am a master's student at KAIST,
-        working on Human-Computer Interaction (HCI),
-        wearable sensing, and interactive systems.
-    </p>
+    <!-- These inputs must stay before the tab bar and the panels -->
+    <input class="tab-input" type="radio" name="tab" id="tab-about" checked>
+    <input class="tab-input" type="radio" name="tab" id="tab-projects">
 
-    <section>
-        <h2>Research Interests</h2>
-        <ul>
-            <li>Wearable Sensing</li>
-            <li>Human-Computer Interaction</li>
-            <li>Interactive Systems</li>
-            <li>Multimodal Sensing</li>
-        </ul>
-    </section>
+    <nav class="tabs">
+        <label for="tab-about">About</label>
+        <label for="tab-projects">Projects</label>
+    </nav>
 
-    <section>
-        <h2>Projects</h2>
-        <ul>
-            <li>TMRing: Magnetic Tracking for One-Handed Gestures</li>
-            <li>EForce: Electric Field-Based Force Estimation</li>
-        </ul>
-    </section>
+    <main class="panel" id="about">
+        <p>
+            I am a master's student at KAIST,
+            working on Human-Computer Interaction (HCI),
+            wearable sensing, and interactive systems.
+        </p>
 
-    <section>
-        <h2>Contact</h2>
-        <p>Email: your-email@example.com</p>
-        <p><a href="https://github.com/YOUR_USERNAME">GitHub</a></p>
-    </section>
+        <section>
+            <h2>Research Interests</h2>
+            <ul>
+                <li>Wearable Sensing</li>
+                <li>Human-Computer Interaction</li>
+                <li>Interactive Systems</li>
+                <li>Multimodal Sensing</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>Contact</h2>
+            <p>Email: <a href="mailto:cllocker@kaist.ac.kr">cllocker@kaist.ac.kr</a></p>
+            <p><a href="https://github.com/Hohurn">GitHub</a></p>
+        </section>
+    </main>
+
+    <div class="panel" id="projects">
+
+        <article class="project">
+            <video src="videos/tmring.mp4" controls muted loop playsinline preload="metadata"></video>
+            <div>
+                <h3>TMRing: Magnetic Tracking for One-Handed Gestures</h3>
+                <p>Write 2–3 sentences here: the problem, your approach, and your role.</p>
+            </div>
+        </article>
+
+        <article class="project">
+            <video src="videos/eforce.mp4" controls muted loop playsinline preload="metadata"></video>
+            <div>
+                <h3>EForce: Electric Field-Based Force Estimation</h3>
+                <p>Write 2–3 sentences here: the problem, your approach, and your role.</p>
+            </div>
+        </article>
+
+    </div>
 
 </body>
 </html>
