@@ -22,7 +22,7 @@
         
         body {
             font-family: Arial, sans-serif;
-            max-width: 850px;
+            max-width: 1100px;
             margin: 60px auto;
             padding: 0 20px;
             line-height: 1.7;
@@ -79,6 +79,11 @@
         .project h3 { margin: 0 0 8px; line-height: 1.4; }
         .project p { margin: 0; }
 
+        .paper p { margin: 0; }
+        .paper-title { font-weight: bold; }
+        .paper-venue { font-style: italic; color: #666; }
+        .paper { margin-bottom: 24px;   /* space below each publication */ }
+
         /* Stack on phones */
         @media (max-width: 650px) {
             .project { grid-template-columns: 1fr; gap: 12px; }
@@ -92,7 +97,7 @@
         <img class="profile_photo" src="images/profile.jpg" alt="Photo of Hohurn Jung">
         <div>  
             <h1>Hohurn Jung</h1>
-            <p>Master's Student | KAIST</p>
+            <p>Master's Student | KAIST | WIT LAB</p>
         </div>
     </header>
 
@@ -107,13 +112,15 @@
 
     <main class="panel" id="about">
         <p>
-            I am a master's student at KAIST,
-            working on Human-Computer Interaction (HCI),
-            wearable sensing, and interactive systems.
+            2nd year of Master student in KAIST <a href="https://wit.kaist.ac.kr/">WIT LAB</a> (Advisor: Ian Oakley)
+        </p>
+
+        <p>
+            
         </p>
 
         <section>
-            <h2>Research Interests</h2>
+            <h2>Education</h2>
             <ul>
                 <li>Wearable Sensing</li>
                 <li>Human-Computer Interaction</li>
@@ -127,12 +134,40 @@
             <p>Email: <a href="mailto:cllocker@kaist.ac.kr">cllocker@kaist.ac.kr</a></p>
             <p><a href="https://github.com/Hohurn">GitHub</a></p>
         </section>
+
+        <section>
+            <h2>Publications</h2>
+            <div class="paper">
+                <p class="paper-title">TMRing: Wireless, Unpowered, Ultra-Sensitive Magnetic Sensing for One-Handed Gestures and Pointing (Full Paper)</p>
+                <p class="paper-authors"><strong>Hohurn Jung</strong>, Jiwan Kim, Ian Oakley, Ian Oakley</p>
+                <p class="paper-venue">CHI 2027</p>
+            </div>
+
+            <div class="paper">
+                <p class="paper-title">WatchHand: Enabling Continuous Hand Pose Tracking On Off-the-Shelf Smartwatches (Full Paper)</p>
+                <p class="paper-authors">Jiwan Kim, Chi-Jung Lee, <strong>Hohurn Jung</strong>, Tianhong Catherine Yu, Ruidong Zhang, Ian Oakley, Cheng Zhang</p>
+                <p class="paper-venue">CHI 2026</p>
+            </div>
+
+            <div class="paper">
+                <p class="paper-title">OpenAcoustics: An Open-Source Framework for Acoustic Data Capture on Smart Devices and Microcontrollers (Poster)</p>
+                <p class="paper-authors">Jiwan Kim, <strong>Hohurn Jung</strong>, Ian Oakley</p>
+                <p class="paper-venue">Ubicomp Companion 2025</p>
+            </div>
+
+            <div class="paper">
+                <p class="paper-title">VibraHand: In-Hand Superpower Enabling Spying, Precognition, and Telekinesis (Demo)</p>
+                <p class="paper-authors">Jiwan Kim, <strong>Hohurn Jung</strong>, Ian Oakley</p>
+                <p class="paper-venue">UIST Student Innovation Contest 2024</p>
+            </div>
+            
+        </section>
     </main>
 
     <div class="panel" id="projects">
 
         <article class="project">
-            <video src="videos/tmring.mp4" controls muted loop playsinline preload="metadata"></video>
+            <video src="videos/TMRing.mp4" controls muted loop playsinline preload="metadata"></video>
             <div>
                 <h3>TMRing: Magnetic Tracking for One-Handed Gestures</h3>
                 <p>Write 2–3 sentences here: the problem, your approach, and your role.</p>
@@ -140,7 +175,7 @@
         </article>
 
         <article class="project">
-            <video src="videos/eforce.mp4" controls muted loop playsinline preload="metadata"></video>
+            <video src="videos/EForce.mp4" controls muted loop playsinline preload="metadata"></video>
             <div>
                 <h3>EForce: Electric Field-Based Force Estimation</h3>
                 <p>Write 2–3 sentences here: the problem, your approach, and your role.</p>
